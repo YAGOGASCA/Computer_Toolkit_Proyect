@@ -37,11 +37,12 @@ Tier 2
 - Power supply module + 9 V battery → separate power for the motor
 
 ## How CoolCore reacts
-- Below 25 °C: green LED, fan off
-- 25–30 °C: yellow LED, fan at 70 %
-- 30 °C or more: red LED, fan at 100 %
+The status is the worst of the CPU temperature and the CPU load:
+- Green: below 20 °C and load below 50 % → fan off, no alarm
+- Yellow: 20–22 °C or load from 50 % → fan at 70 %
+- Red: 22 °C or more, or load at 100 % → fan at 100 % and beeping alarm
+- Case open (tilt switch): beeping alarm
 - Emergency button: the fan stops immediately
-- Case open (tilt switch): reported to the dashboard
 
 ## Thermistor conversion
 The Arduino's 10-bit ADC turns the voltage on A0 into a raw value from 0 to 1023.
@@ -52,8 +53,9 @@ to the room temperature. The dashboard shows the raw value next to the °C value
 
 ## Serial message format
 Arduino → Node-RED, one line every 2 seconds:
-`RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70`
+`RAW:512;CPU:18.0;AMB:18.0;HUM:45;LOAD:30;BTN:0;CASE:0;FAN:0;ALARM:0`
 
+- ALARM: buzzer alarm (1 = beeping, 0 = silent)
 - RAW: thermistor raw value (0–1023)
 - CPU: CPU temperature in °C (thermistor)
 - AMB: room temperature in °C (DHT11)
