@@ -1,6 +1,7 @@
 // CoolCore - CPU cooling simulator
 // Main sketch: thermistor (CPU) + DHT11 (room) + potentiometer (CPU load) + button (emergency stop)
 //              + tilt switch (case open) + status LEDs (green / yellow / red) + fan (L293D)
+//              + active buzzer (alarm). LEDs, fan and alarm follow CPU temperature AND CPU load.
 
 #include <DHT.h>
 
@@ -10,10 +11,11 @@ const int POT_PIN = A1;
 const int GREEN_LED = A2;
 const int YELLOW_LED = A3;
 const int RED_LED = A4;
+const int BUZZER_PIN = A5;       // NEW
 const int DHT_PIN = 2;
 const int TILT_PIN = 3;
-const int MOTOR_IN1 = 4;         // NEW: L293D pin 2 (Input 1)
-const int MOTOR_EN = 5;          // NEW: L293D pin 1 (Enable, PWM speed)
+const int MOTOR_IN1 = 4;         // L293D pin 2 (Input 1)
+const int MOTOR_EN = 5;          // L293D pin 1 (Enable, PWM speed)
 const int BUTTON_PIN = 7;
 
 // ----- Thermistor calibration (use your own measured values) -----
@@ -22,13 +24,30 @@ const float TEMP_LOW = 16.0;    // room temperature in °C
 const float RAW_HIGH = 600.0;   // raw value when holding the thermistor
 const float TEMP_HIGH = 33.0;   // skin temperature in °C
 
-// ----- Temperature limits for the LEDs and the fan -----
-const float WARM_TEMP = 25.0;   // from here: yellow LED + fan at medium speed
-const float HOT_TEMP = 30.0;    // from here: red LED + fan at full speed
+// ----- Temperature limits for the LEDs, the fan and the alarm -----
+// Close to each other so a small temperature change is easy to show in the demo
+const float WARM_TEMP = 20.0;   // from here: yellow LED + fan at medium speed
+const float HOT_TEMP = 22.0;    // from here: red LED + fan at full speed + alarm
 
-// ----- Fan speeds (NEW) -----
+// ----- CPU load limits (NEW) -----
+const int LOAD_WARM = 50;       // from this load (%): yellow
+const int LOAD_HOT = 100;       // from this load (%): red + alarm
+
+// ----- Status levels (NEW) -----
+const int LEVEL_GREEN = 0;
+const int LEVEL_YELLOW = 1;
+const int LEVEL_RED = 2;
+
+// ----- Fan speeds -----
 const int FAN_MEDIUM = 70;      // % (below ~40 % the motor may not start)
 const int FAN_FULL = 100;       // %
+
+// ----- Buzzer timing (NEW) -----
+const unsigned long BEEP_ON = 200;     // beep for 0.2 seconds
+const unsigned long BEEP_OFF = 800;    // silence for 0.8 seconds
+unsigned long lastBeepChange = 0;
+bool buzzerOn = false;
+bool alarmActive = false;              // true when the CPU is too hot or the case is open
 
 // ----- DHT11 sensor -----
 DHT dht(DHT_PIN, DHT11);
@@ -45,16 +64,20 @@ void setup() {
   pinMode(GREEN_LED, OUTPUT);
   pinMode(YELLOW_LED, OUTPUT);
   pinMode(RED_LED, OUTPUT);
-  pinMode(MOTOR_EN, OUTPUT);           // NEW
-  pinMode(MOTOR_IN1, OUTPUT);          // NEW
-  digitalWrite(MOTOR_IN1, HIGH);       // NEW: the fan always turns in the same direction
+  pinMode(BUZZER_PIN, OUTPUT);         // NEW
+  pinMode(MOTOR_EN, OUTPUT);
+  pinMode(MOTOR_IN1, OUTPUT);
+  digitalWrite(MOTOR_IN1, HIGH);       // the fan always turns in the same direction
 }
 
 void loop() {
-  // NEW: emergency button is checked on every loop, so the fan stops instantly
+  // Emergency button is checked on every loop, so the fan stops instantly
   if (readButton() == 1) {
     setFanSpeed(0);
   }
+
+  // NEW: the buzzer is updated on every loop so the beeps have the right rhythm
+  updateBuzzer();
 
   if (millis() - lastReading >= INTERVAL) {
     lastReading = millis();
@@ -62,16 +85,22 @@ void loop() {
     // Thermistor (CPU)
     int raw = readRaw();
     float cpuTemp = rawToCelsius(raw);
-    showStatus(cpuTemp);                // LEDs follow the CPU temperature
 
     // Inputs
     int load = readLoad();
     int buttonPressed = readButton();
     int caseOpen = readCaseOpen();
 
-    // Fan (NEW)
-    int fanPercent = decideFanSpeed(cpuTemp, buttonPressed);
+    // NEW: status level from temperature AND load (the worst of the two)
+    int level = getLevel(cpuTemp, load);
+    showStatus(level);                  // LEDs
+
+    // Fan
+    int fanPercent = decideFanSpeed(level, buttonPressed);
     setFanSpeed(fanPercent);
+
+    // Alarm: red level (too hot or too much load) or case open
+    alarmActive = (level == LEVEL_RED) || (caseOpen == 1);
 
     // DHT11 (room)
     float roomTemp = dht.readTemperature();
@@ -119,45 +148,86 @@ int readCaseOpen() {
   return 0;
 }
 
-// Turns on one LED depending on the CPU temperature
-// green (below WARM_TEMP), yellow (WARM_TEMP to HOT_TEMP), red (HOT_TEMP or more)
-void showStatus(float cpuTemp) {
+// NEW: decides the status level from the CPU temperature and the CPU load.
+// It takes the worst of the two: e.g. cool CPU but 95 % load -> red.
+int getLevel(float cpuTemp, int load) {
+  int tempLevel = LEVEL_GREEN;
+  if (cpuTemp >= HOT_TEMP) {
+    tempLevel = LEVEL_RED;
+  } else if (cpuTemp >= WARM_TEMP) {
+    tempLevel = LEVEL_YELLOW;
+  }
+
+  int loadLevel = LEVEL_GREEN;
+  if (load >= LOAD_HOT) {
+    loadLevel = LEVEL_RED;
+  } else if (load >= LOAD_WARM) {
+    loadLevel = LEVEL_YELLOW;
+  }
+
+  return max(tempLevel, loadLevel);   // the highest (worst) level wins
+}
+
+// Turns on one LED depending on the status level: green, yellow or red
+void showStatus(int level) {
   digitalWrite(GREEN_LED, LOW);     // first turn all LEDs off
   digitalWrite(YELLOW_LED, LOW);
   digitalWrite(RED_LED, LOW);
 
-  if (cpuTemp < WARM_TEMP) {
+  if (level == LEVEL_GREEN) {
     digitalWrite(GREEN_LED, HIGH);
-  } else if (cpuTemp < HOT_TEMP) {
+  } else if (level == LEVEL_YELLOW) {
     digitalWrite(YELLOW_LED, HIGH);
   } else {
     digitalWrite(RED_LED, HIGH);
   }
 }
 
-// NEW: decides the fan speed (%) from the CPU temperature
+// Decides the fan speed (%) from the status level
 // green -> off, yellow -> medium, red -> full. Emergency button -> always off.
-int decideFanSpeed(float cpuTemp, int buttonPressed) {
+int decideFanSpeed(int level, int buttonPressed) {
   if (buttonPressed == 1) {
     return 0;
   }
-  if (cpuTemp < WARM_TEMP) {
+  if (level == LEVEL_GREEN) {
     return 0;
-  } else if (cpuTemp < HOT_TEMP) {
+  } else if (level == LEVEL_YELLOW) {
     return FAN_MEDIUM;
   } else {
     return FAN_FULL;
   }
 }
 
-// NEW: sets the fan speed from 0 to 100 % (PWM on the L293D Enable pin)
+// Sets the fan speed from 0 to 100 % (PWM on the L293D Enable pin)
 void setFanSpeed(int percent) {
   int pwm = map(percent, 0, 100, 0, 255);   // analogWrite uses 0-255
   analogWrite(MOTOR_EN, pwm);
 }
 
+// NEW: beep-beep-beep while the alarm is active, silence otherwise (no delay())
+void updateBuzzer() {
+  if (!alarmActive) {
+    digitalWrite(BUZZER_PIN, LOW);
+    buzzerOn = false;
+    return;
+  }
+
+  unsigned long waitTime;
+  if (buzzerOn) {
+    waitTime = BEEP_ON;
+  } else {
+    waitTime = BEEP_OFF;
+  }
+
+  if (millis() - lastBeepChange >= waitTime) {
+    lastBeepChange = millis();
+    buzzerOn = !buzzerOn;              // switch: on -> off, off -> on
+    digitalWrite(BUZZER_PIN, buzzerOn ? HIGH : LOW);
+  }
+}
+
 // Sends all data in one line:
-// RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70
+// RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70;ALARM:0
 void sendData(int raw, float cpuTemp, float roomTemp, float humidity, int load,
               int buttonPressed, int caseOpen, int fanPercent) {
   Serial.print("RAW:");
@@ -173,7 +243,9 @@ void sendData(int raw, float cpuTemp, float roomTemp, float humidity, int load,
   Serial.print(";BTN:");
   Serial.print(buttonPressed);
   Serial.print(";CASE:");
-  Serial.print(caseOpen);          // changed: print instead of println
-  Serial.print(";FAN:");           // NEW
-  Serial.println(fanPercent);      // NEW: println goes at the very end
+  Serial.print(caseOpen);
+  Serial.print(";FAN:");
+  Serial.print(fanPercent);          // changed: print instead of println
+  Serial.print(";ALARM:");           // NEW
+  Serial.println(alarmActive ? 1 : 0);   // NEW: println goes at the very end
 }
