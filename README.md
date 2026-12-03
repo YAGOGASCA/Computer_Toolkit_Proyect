@@ -12,10 +12,10 @@ Tier 2
 - [x] At least 2 different sensors
 - [x] At least 1 output/actuator reacting to sensor data
 - [x] Arduino sends data over serial
-- [ ] Node-RED validates messages with regex; malformed messages ignored
-- [ ] Real-time dashboard with chart and gauge
+- [x] Node-RED validates messages with regex; malformed messages ignored
+- [x] Real-time dashboard with chart and gauge
 - [ ] At least 2 live statistics
-- [ ] At least 1 threshold alert
+- [x] At least 1 threshold alert
 - [x] Analog sensor: raw value (0–1023) + converted value + explanation
 - [x] Clean, commented Arduino code with functions
 - [x] At least 3 input components, 1 not used in class
@@ -23,7 +23,7 @@ Tier 2
 - [ ] Adjustable thresholds from the dashboard
 - [ ] At least 2 advanced statistics + reset button
 - [ ] At least 2 dashboard pages/tabs
-- [ ] Custom HTML/CSS in a template node
+- [x] Custom HTML/CSS in a template node
 
 ## Components
 - Arduino UNO
@@ -93,8 +93,44 @@ Node-RED → Arduino: (to do)
    `RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70`
 
 ### 3. Node-RED
-(to do: how to install Node-RED, which extra nodes to install, how to import
-`node-red/flows.json`, which COM port to select and how to open the dashboard)
+1. Install Node.js and Node-RED, then start it with node-red in a terminal.
+
+2. Open the editor at http://localhost:1880
+
+3. Install these nodes in ☰ → Manage palette → Install:
+
+   - node-red-node-serialport – reads the Arduino over USB
+   - node-red-dashboard – the dashboard
+
+4. Import the flow: ☰ → Import → select node-red/flows.json.
+
+5. Close the Arduino Serial Monitor (the port can only be used by one program).
+
+6. Open the serial in node and choose the Arduino's COM port (9600 baud).
+
+7. Click Deploy and open the dashboard at http://localhost:1880/ui
+
+
+## Node-RED flow
+
+1. serial in – receives one line every 2 seconds (split on \n).
+
+2. Validate and parse (function) – checks every line with a regex. Malformed lines and ERROR:DHT are ignored with a warning. A raw value above 1023 is also rejected (impossible for a 10-bit ADC). Valid lines become an object: { raw, cpu, amb, hum, load, btn, caseOpen, fan, alarm }.
+
+3. Split for widgets (function) – sends each value to its own widget (8 outputs).
+
+4. Monitor tab
+   - Gauges: CPU temperature, room temperature, humidity, CPU load, fan speed (colours change at the same thresholds as the LEDs)
+
+   - Line chart: CPU vs room temperature (last 5 minutes)
+
+   - Raw thermistor value next to the converted °C value
+
+   - Threshold alert: status text shows a green "All OK" or a blinking red "ALARM" when the CPU is too hot or the case is open
+
+5. Custom CSS (template node in the site <head>) – dark "PC monitoring" style with glowing cards, a gradient top bar and coloured status text.
+
+Still to do: statistics tab, settings tab with two-way control.
 
 ## Process & reflection
 (to do – notes are kept in `docs/dev_log.md`)

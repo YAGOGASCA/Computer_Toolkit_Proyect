@@ -1,0 +1,43 @@
+[
+    {
+        "id": "fcef2e35e223a104",
+        "type": "function",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Split for widgets",
+        "func": "const d = msg.payload;\n\nreturn [\n    { payload: d.cpu },                              // 1 CPU gauge\n    { payload: d.amb },                              // 2 Room gauge\n    { payload: d.hum },                              // 3 Humidity gauge\n    { payload: d.load },                             // 4 CPU load gauge\n    { payload: d.fan },                              // 5 Fan gauge\n    [{ topic: \"CPU\", payload: d.cpu },              // 6 Chart: two lines\n    { topic: \"Room\", payload: d.amb }],\n    { payload: d.raw + \"  →  \" + d.cpu.toFixed(1) + \" °C\" },   // 7 RAW next to °C\n    {\n        payload: d.alarm === 1\n            ? '<span class=\"cc-alarm\">⚠ ALARM: CPU too hot or case open</span>'\n            : '<span class=\"cc-ok\">✓ All OK</span>'\n    }                               // 8 Status\n];",
+        "outputs": 8,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 280,
+        "wires": [
+            [
+                "10e62dccbf26ad67"
+            ],
+            [
+                "dbd9c485772426c8"
+            ],
+            [
+                "df05516b6b04030c"
+            ],
+            [
+                "f60f2b079c5964a4"
+            ],
+            [
+                "c2ed0ce15f1002a1"
+            ],
+            [
+                "bc120871d63efacc"
+            ],
+            [
+                "947380cb24e24fb5"
+            ],
+            [
+                "61ee87db2684ca6e"
+            ]
+        ]
+    }
+]
