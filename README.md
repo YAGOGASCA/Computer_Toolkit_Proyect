@@ -14,15 +14,15 @@ Tier 2
 - [x] Arduino sends data over serial
 - [x] Node-RED validates messages with regex; malformed messages ignored
 - [x] Real-time dashboard with chart and gauge
-- [ ] At least 2 live statistics
+- [x] At least 2 live statistics
 - [x] At least 1 threshold alert
 - [x] Analog sensor: raw value (0–1023) + converted value + explanation
 - [x] Clean, commented Arduino code with functions
 - [x] At least 3 input components, 1 not used in class
 - [ ] Two-way communication: at least 2 dashboard controls
 - [ ] Adjustable thresholds from the dashboard
-- [ ] At least 2 advanced statistics + reset button
-- [ ] At least 2 dashboard pages/tabs
+- [x] At least 2 advanced statistics + reset button
+- [x] At least 2 dashboard pages/tabs
 - [x] Custom HTML/CSS in a template node
 
 ## Components
@@ -40,7 +40,7 @@ Tier 2
 The status is the worst of the CPU temperature and the CPU load:
 - Green: below 20 °C and load below 50 % → fan off, no alarm
 - Yellow: 20–22 °C or load from 50 % → fan at 70 %
-- Red: 22 °C or more, or load at 100 % → fan at 100 % and beeping alarm
+- Red: 22 °C or more, or load at 95 % or more → fan at 100 % and beeping alarm
 - Case open (tilt switch): beeping alarm
 - Emergency button: the fan stops immediately
 
@@ -70,7 +70,12 @@ If the DHT11 reading fails, the Arduino sends `ERROR:DHT` instead.
 Node-RED → Arduino: (to do)
 
 ## Live statistics
-(to do)
+Shown in the **Statistics** tab of the dashboard (function node `Statistics`).
+The values are saved in the node context, so the node remembers them between messages.
+- **Minimum CPU** and **Maximum CPU** temperature
+- **Average CPU** temperature: sum of all readings / number of readings
+- **Overheat count**: +1 every time the CPU goes from below 22 °C to 22 °C or more
+- **Reset statistics** button: sets everything back to zero
 
 ## How to run
 ### 1. Hardware

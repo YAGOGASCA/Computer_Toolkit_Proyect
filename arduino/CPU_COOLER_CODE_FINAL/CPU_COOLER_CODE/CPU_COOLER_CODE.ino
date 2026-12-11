@@ -31,7 +31,7 @@ const float HOT_TEMP = 22.0;    // from here: red LED + fan at full speed + alar
 
 // ----- CPU load limits (NEW) -----
 const int LOAD_WARM = 50;       // from this load (%): yellow
-const int LOAD_HOT = 100;       // from this load (%): red + alarm
+const int LOAD_HOT = 95;       // from this load (%): red + alarm
 
 // ----- Status levels (NEW) -----
 const int LEVEL_GREEN = 0;
