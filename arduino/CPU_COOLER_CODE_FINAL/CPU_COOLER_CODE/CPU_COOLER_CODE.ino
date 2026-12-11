@@ -20,15 +20,15 @@ const int MOTOR_EN = 5;          // L293D pin 1 (Enable, PWM speed)
 const int BUTTON_PIN = 7;
 
 // ----- Thermistor calibration (use your own measured values) -----
-const float RAW_LOW = 512.0;    // raw value at room temperature
-const float TEMP_LOW = 16.0;    // room temperature in °C
-const float RAW_HIGH = 600.0;   // raw value when holding the thermistor
-const float TEMP_HIGH = 33.0;   // skin temperature in °C
+const float RAW_LOW = 485.0;    // raw value at room temperature
+const float TEMP_LOW = 21.0;    // room temperature in °C
+const float RAW_HIGH = 573.0;   // raw value when holding the thermistor
+const float TEMP_HIGH = 38.0;   // skin temperature in °C
 
 // ----- Temperature limits for the LEDs, the fan and the alarm -----
 // NOT const: they can be changed from the dashboard while the program runs
-float warmTemp = 20.0;          // from here: yellow LED + fan at medium speed
-float hotTemp = 22.0;           // from here: red LED + fan at full speed + alarm
+float warmTemp = 23.0;          // from here: yellow LED + fan at medium speed
+float hotTemp = 2.0;           // from here: red LED + fan at full speed + alarm
 
 // ----- CPU load limits (NEW) -----
 const int LOAD_WARM = 50;       // from this load (%): yellow

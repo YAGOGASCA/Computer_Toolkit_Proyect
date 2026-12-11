@@ -38,19 +38,17 @@ Tier 2
 
 ## How CoolCore reacts
 The status is the worst of the CPU temperature and the CPU load:
-- Green: below 20 °C and load below 50 % → fan off, no alarm
-- Yellow: 20–22 °C or load from 50 % → fan at 70 %
-- Red: 22 °C or more, or load at 95 % or more → fan at 100 % and beeping alarm
+- Green: below 23 °C and load below 50 % → fan off, no alarm
+- Yellow: 23–25 °C or load from 50 % → fan at 70 %
+- Red: 25 °C or more, or load at 95 % or more → fan at 100 % and beeping alarm
 - Case open (tilt switch): beeping alarm
 - Emergency button: the fan stops immediately
 - The temperature limits can be changed from the Settings tab of the dashboard.
 
 ## Thermistor conversion
 The Arduino's 10-bit ADC turns the voltage on A0 into a raw value from 0 to 1023.
-I measured two calibration points (room temperature and holding the thermistor
-between my fingers) and convert the raw value to °C with a straight line between
-these two points: I calculate how many degrees one raw step is worth and add that
-to the room temperature. The dashboard shows the raw value next to the °C value.
+
+I measured two calibration points (room temperature and holding the thermistor between my fingers) and convert the raw value to °C with a straight line between these two points: I calculate how many degrees one raw step is worth and add that to the room temperature. The dashboard shows the raw value next to the °C value.
 
 ## Serial message format
 Arduino → Node-RED, one line every 2 seconds:
@@ -75,7 +73,7 @@ If the DHT11 reading fails, the Arduino sends `ERROR:DHT` instead.
 
 The Arduino reads the command with `readCommand()`: it checks if the line starts
 with `WARM:` or `HOT:` and turns the text after it into a number.
-After a restart the Arduino goes back to the safe defaults (20 °C and 22 °C).
+After a restart the Arduino goes back to the safe defaults .
 
 ## Live statistics
 Shown in the **Statistics** tab of the dashboard (function node `Statistics`).
@@ -87,9 +85,10 @@ The values are saved in the node context, so the node remembers them between mes
 
 ## How to run
 ### 1. Hardware
-- Connect the components as shown in the wiring diagram (`docs/`).
+- Connect the components as shown in the Components list above (pins) and the photos in `docs/`.
 - Plug the power supply module into the breadboard (set to 5 V) and connect the 9 V battery to it.
-  The motor is powered by this module, not by the Arduino. The module's GND is connected to the Arduino's GND.
+The motor is powered by this module, not by the Arduino. The module's GND is connected to the Arduino's GND.
+
 - Connect the Arduino UNO to the laptop with the USB cable.
 - Turn on the power supply module before testing the fan.
 
@@ -144,6 +143,7 @@ The values are saved in the node context, so the node remembers them between mes
 5. Custom CSS (template node in the site <head>) – dark "PC monitoring" style with glowing cards, a gradient top bar and coloured status text.
 
 6. Statistics tab – function `Statistics`: min, max, average, overheat count and a reset button.
+
 7. Settings tab – two sliders → functions `Make WARM command` / `Make HOT command` → serial out to the Arduino.
 
 ## Process & reflection

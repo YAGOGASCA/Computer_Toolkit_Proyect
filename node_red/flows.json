@@ -421,8 +421,8 @@
             "#e6e600",
             "#ca3838"
         ],
-        "seg1": "20",
-        "seg2": "22",
+        "seg1": "23",
+        "seg2": "25",
         "diff": false,
         "className": "",
         "x": 650,
@@ -653,7 +653,7 @@
         "type": "function",
         "z": "a56061ce6b9dd7f3",
         "name": "Statistics",
-        "func": "// Simple statistics for the CPU temperature\n\n// Reset button: put everything back to zero\nif (typeof msg.payload !== \"object\") {\n    context.set(\"min\", null);\n    context.set(\"max\", null);\n    context.set(\"sum\", 0);\n    context.set(\"count\", 0);\n    context.set(\"overheats\", 0);\n    context.set(\"wasHot\", false);\n    return [{ payload: \"-\" }, { payload: \"-\" }, { payload: \"-\" }, { payload: 0 }];\n}\n\nconst cpu = msg.payload.cpu;\n\n// Get the saved values (the first time they don't exist yet)\nlet min = context.get(\"min\");\nlet max = context.get(\"max\");\nlet sum = context.get(\"sum\") || 0;\nlet count = context.get(\"count\") || 0;\nlet overheats = context.get(\"overheats\") || 0;\nlet wasHot = context.get(\"wasHot\") || false;\n\n// Minimum and maximum\nif (min == null || cpu < min) min = cpu;\nif (max == null || cpu > max) max = cpu;\n\n// Average\nsum = sum + cpu;\ncount = count + 1;\nconst average = sum / count;\n\n// Overheat count: +1 only when the CPU goes from below 22 °C to 22 °C or more\nconst isHot = cpu >= (flow.get(\"hotTemp\") || 22);\nif (isHot && !wasHot) overheats = overheats + 1;\n\n// Save the values for the next message\ncontext.set(\"min\", min);\ncontext.set(\"max\", max);\ncontext.set(\"sum\", sum);\ncontext.set(\"count\", count);\ncontext.set(\"overheats\", overheats);\ncontext.set(\"wasHot\", isHot);\n\nreturn [\n    { payload: min.toFixed(1) + \" °C\" },       // 1 Minimum\n    { payload: max.toFixed(1) + \" °C\" },       // 2 Maximum\n    { payload: average.toFixed(1) + \" °C\" },   // 3 Average\n    { payload: overheats }                     // 4 Overheat count\n];",
+        "func": "// Simple statistics for the CPU temperature\n\n// Reset button: put everything back to zero\nif (typeof msg.payload !== \"object\") {\n    context.set(\"min\", null);\n    context.set(\"max\", null);\n    context.set(\"sum\", 0);\n    context.set(\"count\", 0);\n    context.set(\"overheats\", 0);\n    context.set(\"wasHot\", false);\n    return [{ payload: \"-\" }, { payload: \"-\" }, { payload: \"-\" }, { payload: 0 }];\n}\n\nconst cpu = msg.payload.cpu;\n\n// Get the saved values (the first time they don't exist yet)\nlet min = context.get(\"min\");\nlet max = context.get(\"max\");\nlet sum = context.get(\"sum\") || 0;\nlet count = context.get(\"count\") || 0;\nlet overheats = context.get(\"overheats\") || 0;\nlet wasHot = context.get(\"wasHot\") || false;\n\n// Minimum and maximum\nif (min == null || cpu < min) min = cpu;\nif (max == null || cpu > max) max = cpu;\n\n// Average\nsum = sum + cpu;\ncount = count + 1;\nconst average = sum / count;\n\n// Overheat count: +1 only when the CPU goes from below 22 °C to 22 °C or more\nconst isHot = cpu >= (flow.get(\"hotTemp\") || 25);\nif (isHot && !wasHot) overheats = overheats + 1;\n\n// Save the values for the next message\ncontext.set(\"min\", min);\ncontext.set(\"max\", max);\ncontext.set(\"sum\", sum);\ncontext.set(\"count\", count);\ncontext.set(\"overheats\", overheats);\ncontext.set(\"wasHot\", isHot);\n\nreturn [\n    { payload: min.toFixed(1) + \" °C\" },       // 1 Minimum\n    { payload: max.toFixed(1) + \" °C\" },       // 2 Maximum\n    { payload: average.toFixed(1) + \" °C\" },   // 3 Average\n    { payload: overheats }                     // 4 Overheat count\n];",
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
@@ -928,7 +928,7 @@
         "wires": []
     },
     {
-        "id": "cb72998ffd5a09d5",
+        "id": "b610884c1e1beed7",
         "type": "global-config",
         "env": [],
         "modules": {
