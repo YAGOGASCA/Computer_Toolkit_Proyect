@@ -2,6 +2,7 @@
 // Main sketch: thermistor (CPU) + DHT11 (room) + potentiometer (CPU load) + button (emergency stop)
 //              + tilt switch (case open) + status LEDs (green / yellow / red) + fan (L293D)
 //              + active buzzer (alarm). LEDs, fan and alarm follow CPU temperature AND CPU load.
+// The temperature limits can be changed from the Node-RED dashboard (WARM:25 / HOT:28).
 
 #include <DHT.h>
 
@@ -25,9 +26,9 @@ const float RAW_HIGH = 600.0;   // raw value when holding the thermistor
 const float TEMP_HIGH = 33.0;   // skin temperature in °C
 
 // ----- Temperature limits for the LEDs, the fan and the alarm -----
-// Close to each other so a small temperature change is easy to show in the demo
-const float WARM_TEMP = 20.0;   // from here: yellow LED + fan at medium speed
-const float HOT_TEMP = 22.0;    // from here: red LED + fan at full speed + alarm
+// NOT const: they can be changed from the dashboard while the program runs
+float warmTemp = 20.0;          // from here: yellow LED + fan at medium speed
+float hotTemp = 22.0;           // from here: red LED + fan at full speed + alarm
 
 // ----- CPU load limits (NEW) -----
 const int LOAD_WARM = 50;       // from this load (%): yellow
@@ -78,6 +79,9 @@ void loop() {
 
   // NEW: the buzzer is updated on every loop so the beeps have the right rhythm
   updateBuzzer();
+
+  // Check if Node-RED sent a new limit
+  readCommand();
 
   if (millis() - lastReading >= INTERVAL) {
     lastReading = millis();
@@ -152,9 +156,9 @@ int readCaseOpen() {
 // It takes the worst of the two: e.g. cool CPU but 95 % load -> red.
 int getLevel(float cpuTemp, int load) {
   int tempLevel = LEVEL_GREEN;
-  if (cpuTemp >= HOT_TEMP) {
+  if (cpuTemp >= hotTemp) {
     tempLevel = LEVEL_RED;
-  } else if (cpuTemp >= WARM_TEMP) {
+  } else if (cpuTemp >= warmTemp) {
     tempLevel = LEVEL_YELLOW;
   }
 
@@ -223,6 +227,21 @@ void updateBuzzer() {
     lastBeepChange = millis();
     buzzerOn = !buzzerOn;              // switch: on -> off, off -> on
     digitalWrite(BUZZER_PIN, buzzerOn ? HIGH : LOW);
+  }
+}
+
+// Reads a command from Node-RED, for example "WARM:25" or "HOT:28",
+// and changes the temperature limit
+void readCommand() {
+  if (Serial.available() > 0) {                      // has something arrived?
+    String command = Serial.readStringUntil('\n');  // read the whole line
+    command.trim();                                  // remove spaces and \r
+
+    if (command.startsWith("WARM:")) {
+      warmTemp = command.substring(5).toFloat();     // text after "WARM:" -> number
+    } else if (command.startsWith("HOT:")) {
+      hotTemp = command.substring(4).toFloat();      // text after "HOT:" -> number
+    }
   }
 }
 

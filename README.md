@@ -19,8 +19,8 @@ Tier 2
 - [x] Analog sensor: raw value (0–1023) + converted value + explanation
 - [x] Clean, commented Arduino code with functions
 - [x] At least 3 input components, 1 not used in class
-- [ ] Two-way communication: at least 2 dashboard controls
-- [ ] Adjustable thresholds from the dashboard
+- [x] Two-way communication: at least 2 dashboard controls
+- [x] Adjustable thresholds from the dashboard
 - [x] At least 2 advanced statistics + reset button
 - [x] At least 2 dashboard pages/tabs
 - [x] Custom HTML/CSS in a template node
@@ -43,6 +43,7 @@ The status is the worst of the CPU temperature and the CPU load:
 - Red: 22 °C or more, or load at 95 % or more → fan at 100 % and beeping alarm
 - Case open (tilt switch): beeping alarm
 - Emergency button: the fan stops immediately
+- The temperature limits can be changed from the Settings tab of the dashboard.
 
 ## Thermistor conversion
 The Arduino's 10-bit ADC turns the voltage on A0 into a raw value from 0 to 1023.
@@ -67,7 +68,14 @@ Arduino → Node-RED, one line every 2 seconds:
 
 If the DHT11 reading fails, the Arduino sends `ERROR:DHT` instead.
 
-Node-RED → Arduino: (to do)
+## Node-RED → Arduino: 
+
+- `WARM:25` – sets the temperature where the status turns yellow
+- `HOT:28` – sets the temperature where the status turns red (also used by the overheat count)
+
+The Arduino reads the command with `readCommand()`: it checks if the line starts
+with `WARM:` or `HOT:` and turns the text after it into a number.
+After a restart the Arduino goes back to the safe defaults (20 °C and 22 °C).
 
 ## Live statistics
 Shown in the **Statistics** tab of the dashboard (function node `Statistics`).
@@ -135,7 +143,8 @@ The values are saved in the node context, so the node remembers them between mes
 
 5. Custom CSS (template node in the site <head>) – dark "PC monitoring" style with glowing cards, a gradient top bar and coloured status text.
 
-Still to do: statistics tab, settings tab with two-way control.
+6. Statistics tab – function `Statistics`: min, max, average, overheat count and a reset button.
+7. Settings tab – two sliders → functions `Make WARM command` / `Make HOT command` → serial out to the Arduino.
 
 ## Process & reflection
 (to do – notes are kept in `docs/dev_log.md`)
