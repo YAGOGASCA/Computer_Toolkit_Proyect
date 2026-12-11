@@ -1,5 +1,366 @@
 [
     {
+        "id": "a56061ce6b9dd7f3",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "03ac359f97178a30",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#0fb9c2",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#0fb9c2",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0fb9c2",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#2fe5ef",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0fb9c2",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "CoolCore - CPU Monitor",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "cc1479a70b55953d",
+        "type": "ui_group",
+        "name": "HOME",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "54772833aedcefcf",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "ab058e5f94b63fdf",
+        "type": "ui_tab",
+        "name": "Monitor",
+        "icon": "fa-microchip",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b98583ab61f1ee56",
+        "type": "ui_group",
+        "name": "Gauges",
+        "tab": "ab058e5f94b63fdf",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b97d48a969a8b967",
+        "type": "ui_group",
+        "name": "History",
+        "tab": "ab058e5f94b63fdf",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2f57ac01a7e3e9f6",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "afeaa6072c992c89",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "eaf320800f514353",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "2f57ac01a7e3e9f6",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "afeaa6072c992c89",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8869cb352808aec7",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "eaf320800f514353",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9da1228e26e43687",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "fa-bar-chart",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "870d83e5fe77bde2",
+        "type": "ui_group",
+        "name": "Temperature",
+        "tab": "9da1228e26e43687",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cbfa81ecbd452677",
+        "type": "ui_group",
+        "name": "Overheating",
+        "tab": "9da1228e26e43687",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b2621c62e45ef2fc",
+        "type": "ui_tab",
+        "name": "Settings",
+        "icon": "fa-sliders",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "107e48a91740e888",
+        "type": "ui_group",
+        "name": "Thresholds",
+        "tab": "b2621c62e45ef2fc",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "42db67db32064b4f",
+        "type": "serial in",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Port",
+        "serial": "54772833aedcefcf",
+        "x": 70,
+        "y": 120,
+        "wires": [
+            [
+                "be4d3b4f484c4107"
+            ]
+        ]
+    },
+    {
+        "id": "820bd9aa4a442859",
+        "type": "debug",
+        "z": "a56061ce6b9dd7f3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "be4d3b4f484c4107",
+        "type": "function",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Validate and Parse",
+        "func": "const line = String(msg.payload).trim();   // remove the hidden \\r at the end\n\nconst pattern = /^RAW:(\\d{1,4});CPU:(-?\\d+\\.\\d);AMB:(-?\\d+\\.\\d);HUM:(\\d{1,3});LOAD:(\\d{1,3});BTN:([01]);CASE:([01]);FAN:(\\d{1,3});ALARM:([01])$/;\n\nconst match = line.match(pattern);\n\nif (!match) {\n    node.warn(\"Invalid message ignored: \" + line);\n    return null;                            // stop: nothing is sent on\n}\n\nmsg.payload = {\n    raw:   Number(match[1]),\n    cpu:   Number(match[2]),\n    amb:   Number(match[3]),\n    hum:   Number(match[4]),\n    load:  Number(match[5]),\n    btn:   Number(match[6]),\n    caseOpen: Number(match[7]),\n    fan:   Number(match[8]),\n    alarm: Number(match[9])\n};\n\nif (msg.payload.raw > 1023) {               // impossible value for a 10-bit ADC\n    node.warn(\"Invalid raw value ignored: \" + line);\n    return null;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 120,
+        "wires": [
+            [
+                "820bd9aa4a442859",
+                "fcef2e35e223a104",
+                "77e5e6c3dcce6540"
+            ]
+        ]
+    },
+    {
         "id": "fcef2e35e223a104",
         "type": "function",
         "z": "a56061ce6b9dd7f3",
@@ -39,5 +400,541 @@
                 "61ee87db2684ca6e"
             ]
         ]
+    },
+    {
+        "id": "10e62dccbf26ad67",
+        "type": "ui_gauge",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b98583ab61f1ee56",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "CPU Temperature",
+        "label": "ºC",
+        "format": "{{value}}",
+        "min": "10",
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "20",
+        "seg2": "22",
+        "diff": false,
+        "className": "",
+        "x": 650,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "dbd9c485772426c8",
+        "type": "ui_gauge",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b98583ab61f1ee56",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Room Temperature",
+        "label": "ºC",
+        "format": "{{value}}",
+        "min": "10",
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "20",
+        "seg2": "30",
+        "diff": false,
+        "className": "",
+        "x": 650,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "df05516b6b04030c",
+        "type": "ui_gauge",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b98583ab61f1ee56",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "40",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 620,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f60f2b079c5964a4",
+        "type": "ui_gauge",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b98583ab61f1ee56",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "CPU Load",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "50",
+        "seg2": "95",
+        "diff": false,
+        "className": "",
+        "x": 630,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "c2ed0ce15f1002a1",
+        "type": "ui_gauge",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b98583ab61f1ee56",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Fan Speed",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "50",
+        "seg2": "99",
+        "diff": false,
+        "className": "",
+        "x": 630,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "bc120871d63efacc",
+        "type": "ui_chart",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "b97d48a969a8b967",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "CPU vs room temperature",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "10",
+        "ymax": "40",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 670,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "947380cb24e24fb5",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "b97d48a969a8b967",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Thermistor RAW -> ºC",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 660,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "61ee87db2684ca6e",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "b97d48a969a8b967",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 610,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "80692548400ac7bf",
+        "type": "ui_template",
+        "z": "a56061ce6b9dd7f3",
+        "group": "",
+        "name": "Custom CSS",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    /* CoolCore - custom \"PC monitoring\" dashboard style */\n\n    /* Dark background */\n    body,\n    md-content {\n        background: #0b0f14 !important;\n    }\n\n    /* Top bar with gradient */\n    md-toolbar {\n        background: linear-gradient(90deg, #0f2027, #203a43, #2c5364) !important;\n    }\n\n    /* Each group as a glowing card */\n    ui-card-panel {\n        background: #121821 !important;\n        border: 1px solid #1f2a36 !important;\n        border-radius: 12px !important;\n        box-shadow: 0 0 14px rgba(0, 229, 255, 0.15);\n    }\n\n    /* Group titles */\n    p.nr-dashboard-cardtitle {\n        color: #00e5ff !important;\n        text-transform: uppercase;\n        letter-spacing: 2px;\n        font-weight: 700 !important;\n    }\n\n    /* Text values in a \"terminal\" font */\n    .nr-dashboard-text .value {\n        font-family: Consolas, \"Courier New\", monospace;\n        font-size: 18px;\n        color: #00e5ff;\n    }\n\n    /* Status colours */\n    .cc-ok {\n        color: #00e676;\n        font-weight: 700;\n    }\n\n    .cc-alarm {\n        color: #ff1744;\n        font-weight: 700;\n        animation: blink 1s infinite;\n    }\n\n    @keyframes blink {\n        50% {\n            opacity: 0.3;\n        }\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 630,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "77e5e6c3dcce6540",
+        "type": "function",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Statistics",
+        "func": "// Simple statistics for the CPU temperature\n\n// Reset button: put everything back to zero\nif (typeof msg.payload !== \"object\") {\n    context.set(\"min\", null);\n    context.set(\"max\", null);\n    context.set(\"sum\", 0);\n    context.set(\"count\", 0);\n    context.set(\"overheats\", 0);\n    context.set(\"wasHot\", false);\n    return [{ payload: \"-\" }, { payload: \"-\" }, { payload: \"-\" }, { payload: 0 }];\n}\n\nconst cpu = msg.payload.cpu;\n\n// Get the saved values (the first time they don't exist yet)\nlet min = context.get(\"min\");\nlet max = context.get(\"max\");\nlet sum = context.get(\"sum\") || 0;\nlet count = context.get(\"count\") || 0;\nlet overheats = context.get(\"overheats\") || 0;\nlet wasHot = context.get(\"wasHot\") || false;\n\n// Minimum and maximum\nif (min == null || cpu < min) min = cpu;\nif (max == null || cpu > max) max = cpu;\n\n// Average\nsum = sum + cpu;\ncount = count + 1;\nconst average = sum / count;\n\n// Overheat count: +1 only when the CPU goes from below 22 °C to 22 °C or more\nconst isHot = cpu >= (flow.get(\"hotTemp\") || 22);\nif (isHot && !wasHot) overheats = overheats + 1;\n\n// Save the values for the next message\ncontext.set(\"min\", min);\ncontext.set(\"max\", max);\ncontext.set(\"sum\", sum);\ncontext.set(\"count\", count);\ncontext.set(\"overheats\", overheats);\ncontext.set(\"wasHot\", isHot);\n\nreturn [\n    { payload: min.toFixed(1) + \" °C\" },       // 1 Minimum\n    { payload: max.toFixed(1) + \" °C\" },       // 2 Maximum\n    { payload: average.toFixed(1) + \" °C\" },   // 3 Average\n    { payload: overheats }                     // 4 Overheat count\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 520,
+        "wires": [
+            [
+                "0597505f6cc7502c"
+            ],
+            [
+                "26fa2e66692df90f"
+            ],
+            [
+                "0b5ecfd499088bcd"
+            ],
+            [
+                "0d12b2fb624c1803"
+            ]
+        ]
+    },
+    {
+        "id": "0597505f6cc7502c",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "870d83e5fe77bde2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Minimum CPU",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 600,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "0b5ecfd499088bcd",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "870d83e5fe77bde2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Average CPU",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 600,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "26fa2e66692df90f",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "870d83e5fe77bde2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Maximum CPU",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 600,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "0d12b2fb624c1803",
+        "type": "ui_text",
+        "z": "a56061ce6b9dd7f3",
+        "group": "cbfa81ecbd452677",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Overheat count",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 600,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "80e20e23b9a996bc",
+        "type": "ui_button",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "group": "cbfa81ecbd452677",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset Statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "msg",
+        "x": 180,
+        "y": 520,
+        "wires": [
+            [
+                "77e5e6c3dcce6540"
+            ]
+        ]
+    },
+    {
+        "id": "ab367915aef1d4dc",
+        "type": "ui_slider",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "label": "Yellow from (ºC)",
+        "tooltip": "",
+        "group": "107e48a91740e888",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "WARM",
+        "topicType": "msg",
+        "min": "15",
+        "max": "30",
+        "step": "0.5",
+        "className": "",
+        "x": 160,
+        "y": 740,
+        "wires": [
+            [
+                "3295504be19b392b"
+            ]
+        ]
+    },
+    {
+        "id": "90d916acf265c55d",
+        "type": "ui_slider",
+        "z": "a56061ce6b9dd7f3",
+        "name": "",
+        "label": "Red from (ºC)",
+        "tooltip": "",
+        "group": "107e48a91740e888",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "HOT",
+        "topicType": "msg",
+        "min": "15",
+        "max": "35",
+        "step": "0.5",
+        "className": "",
+        "x": 160,
+        "y": 820,
+        "wires": [
+            [
+                "0d7df4d1451d9dab"
+            ]
+        ]
+    },
+    {
+        "id": "0d7df4d1451d9dab",
+        "type": "function",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Make HOT command",
+        "func": "// Red slider -> command for the Arduino, e.g. \"HOT:28\"\nflow.set(\"hotTemp\", msg.payload);   // the Statistics node uses it too\nmsg.payload = \"HOT:\" + msg.payload + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 820,
+        "wires": [
+            [
+                "67f8827056ef7bab",
+                "c49cfe091b48064a"
+            ]
+        ]
+    },
+    {
+        "id": "67f8827056ef7bab",
+        "type": "serial out",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Port",
+        "serial": "54772833aedcefcf",
+        "x": 610,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "c49cfe091b48064a",
+        "type": "debug",
+        "z": "a56061ce6b9dd7f3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "3295504be19b392b",
+        "type": "function",
+        "z": "a56061ce6b9dd7f3",
+        "name": "Make WARM command",
+        "func": "// Yellow slider -> command for the Arduino, e.g. \"WARM:25\"\nmsg.payload = \"WARM:\" + msg.payload + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 740,
+        "wires": [
+            [
+                "67f8827056ef7bab",
+                "b1e96de0b1ba48d8"
+            ]
+        ]
+    },
+    {
+        "id": "b1e96de0b1ba48d8",
+        "type": "debug",
+        "z": "a56061ce6b9dd7f3",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "cb72998ffd5a09d5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.38.0"
+        }
     }
 ]
