@@ -147,7 +147,15 @@ The values are saved in the node context, so the node remembers them between mes
 7. Settings tab – two sliders → functions `Make WARM command` / `Make HOT command` → serial out to the Arduino.
 
 ## Process & reflection
-(to do – notes are kept in `docs/dev_log.md`)
+When I started this project I honestly didn't know much about Arduino. I just had the idea of making something that works like the cooling of a real computer, and I went step by step from there.
+
+I began with one sensor at a time. I tested each part on its own first, and only when it worked did I add it to the main project. That helped a lot, because when something went wrong I knew exactly where to look.
+
+The hardest part was the fan. It took me a long time to get it spinning. First I used the wrong chip, then the power kept switching off, and in the end the problem was just a couple of wires that weren't connected the way they should be. It was frustrating, but when it finally worked it felt really good.
+
+I also learned that real parts don't always behave like the theory says. For example, the knob I use for the CPU load never reaches the very end, so I had to adjust the limit to make the red light turn on.
+
+If I did it again, I would keep things simpler from the start and plan the wiring better, because my breadboard got really full. But overall I'm happy with the result, and I understand much better now how a computer keeps itself cool.
 
 ## Sources & tools
 - Claude (AI assistant) – used for planning and explanations
