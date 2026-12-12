@@ -4,8 +4,7 @@ Arduino + Node-RED dashboard – Computer Toolkit project
 
 ## Concept
 CoolCore is a small model of a computer processor that heats up and cools itself down, just like a real PC. A thermistor acts as the CPU temperature sensor and a DHT11 measures the room. When the CPU gets warm, a fan turns on, and it runs faster when the CPU gets hot. Three LEDs (green, yellow, red) show the heat level on the object itself. The user can simulate CPU load with a potentiometer, stop the fan with an emergency button and the system detects when the case is opened.
-It is made for students and PC enthusiasts who want to understand cooling. The dashboard works like PC monitoring software: it shows not only the temperature, but whether the CPU is heating or cooling, how long it stayed in the danger zone and how efficient the cooling is.
-
+It is made for students and PC enthusiasts who want to understand cooling. The dashboard works like PC monitoring software: it shows the live temperatures, the CPU load and the fan speed, keeps statistics such as the minimum, maximum and average CPU temperature and how many times the CPU overheated, and lets the user change the temperature limits.
 ## Tier
 Tier 2
 - [x] Clear creative concept
@@ -97,12 +96,12 @@ The motor is powered by this module, not by the Arduino. The module's GND is con
 2. Install these libraries in Tools → Manage Libraries:
    - DHT sensor library (Adafruit)
    - Adafruit Unified Sensor
-3. Open `arduino/CPU_COOLER_CODE_FINAL/CPU_COOLER_CODE_FINAL.ino`.
+3. Open `arduino/CPU_COOLER_CODE/CPU_COOLER_CODE.ino`.
 4. Select the board: Tools → Board → Arduino Uno.
 5. Select the port: Tools → Port → COMx (the port that appears when the Arduino is plugged in).
 6. Click Upload.
 7. Optional check: open the Serial Monitor at 9600 baud. A line like this appears every 2 seconds:
-   `RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70`
+   `RAW:512;CPU:22.0;AMB:21.0;HUM:45;LOAD:75;BTN:0;CASE:0;FAN:70;ALARM:0`
 
 ### 3. Node-RED
 1. Install Node.js and Node-RED, then start it with node-red in a terminal.
@@ -159,3 +158,6 @@ If I did it again, I would keep things simpler from the start and plan the wirin
 
 ## Sources & tools
 - Claude (AI assistant) – used for planning and explanations
+
+## Demo video
+The demo video is submitted on Canvas.
